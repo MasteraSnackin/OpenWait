@@ -1,0 +1,97 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-urgent-evidence-blocked",
+  "category": "waiting-room",
+  "purpose": "Confirm that the reducer rejects evidence receipt when an external governed clinical process has already marked the case urgent.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "initialClinicalUrgency": "urgent",
+  "steps": [
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:01:00.000Z",
+      "command": "check_in",
+      "payload": {}
+    },
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:02:00.000Z",
+      "command": "record_evidence_received",
+      "payload": {
+        "selectedSignal": "functional",
+        "observation": {
+          "kind": "functional",
+          "repetitions": 9,
+          "durationSeconds": 30,
+          "source": "synthetic-demo",
+          "confidence": 0.91
+        }
+      }
+    }
+  ],
+  "expectedError": {
+    "stepIndex": 1,
+    "code": "INVALID_TRANSITION",
+    "messageIncludes": "Evidence receipt is paused for an urgent case.",
+    "snapshotBeforeError": {
+      "caseId": "synthetic-maya-042",
+      "responsibleService": "Maya’s continuity team",
+      "operationalStatus": "checked-in",
+      "continuityPreference": "usual-team",
+      "contactMode": "video",
+      "checkedInAt": "2026-07-18T09:01:00.000Z",
+      "delayMinutes": null,
+      "reviewStartedAt": null,
+      "completedAt": null,
+      "responseWindowStart": "2026-07-18T09:20:00.000Z",
+      "responseWindowEnd": "2026-07-18T09:40:00.000Z",
+      "selectedSignal": "functional",
+      "evidenceStatus": "requested",
+      "clinicalUrgency": "urgent",
+      "clinicianAssignment": {
+        "assignee": null,
+        "assignedAt": null
+      },
+      "evidenceDecline": {
+        "reason": null,
+        "declinedAt": null
+      },
+      "evidenceObservation": null,
+      "evidenceGate": {
+        "status": "demo-approved",
+        "approvedAt": "2026-07-18T09:00:00.000Z"
+      },
+      "medicationCheck": {
+        "status": "not-recorded",
+        "adherence": null,
+        "concern": null,
+        "recordedAt": null
+      },
+      "contactRequest": {
+        "status": "none",
+        "kind": null,
+        "timePreference": null,
+        "requestedAt": null,
+        "outcome": null,
+        "acknowledgedAt": null
+      },
+      "accessPreferences": {
+        "status": "not-recorded",
+        "supportMode": null,
+        "interpreterRequest": null,
+        "accessibleFormatRequest": null,
+        "verificationChannelPreference": null,
+        "updatedAt": null
+      },
+      "version": 2,
+      "updatedAt": "2026-07-18T09:01:00.000Z",
+      "humanReview": {
+        "status": "none",
+        "reason": null,
+        "requestedAt": null,
+        "acknowledgedAt": null,
+        "resolvedAt": null
+      }
+    }
+  }
+}

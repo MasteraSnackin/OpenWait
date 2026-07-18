@@ -1,0 +1,39 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "cs-urgent-red-flag",
+  "category": "clinical-summary",
+  "purpose": "Use an explicitly supported red-flag label and expect the deterministic urgent outcome without relying on AI.",
+  "request": {
+    "chairStand": {
+      "validRepetitions": 12,
+      "baselineRepetitions": 14,
+      "durationSeconds": 30,
+      "medianStandTimeSeconds": 1.5,
+      "paceChangePercent": 0,
+      "partialRepetitions": 0,
+      "usedHands": false,
+      "captureConfidence": 0.93
+    },
+    "patientContext": {
+      "patientId": "synthetic-urgent-001",
+      "displayName": "Test Patient C",
+      "treatmentWeek": 6,
+      "weightChangeKg": -3.4,
+      "symptoms": [
+        "new chest pain"
+      ],
+      "notes": "Fictional red-flag regression scenario; not a real symptom report."
+    }
+  },
+  "expected": {
+    "status": 200,
+    "mode": "demo",
+    "urgency": "urgent",
+    "evidenceIncludes": [
+      "12 valid chair stands",
+      "new chest pain"
+    ],
+    "errorIncludes": null
+  }
+}

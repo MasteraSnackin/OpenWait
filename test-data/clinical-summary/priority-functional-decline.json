@@ -1,0 +1,41 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "cs-priority-functional-decline",
+  "category": "clinical-summary",
+  "purpose": "Combine a functional decline and supported non-urgent context and expect the deterministic priority outcome.",
+  "request": {
+    "chairStand": {
+      "validRepetitions": 9,
+      "baselineRepetitions": 14,
+      "durationSeconds": 30,
+      "medianStandTimeSeconds": 1.8,
+      "paceChangePercent": 24,
+      "partialRepetitions": 1,
+      "usedHands": false,
+      "captureConfidence": 0.91
+    },
+    "patientContext": {
+      "patientId": "synthetic-priority-001",
+      "displayName": "Test Patient B",
+      "treatmentWeek": 8,
+      "weightChangeKg": -6.7,
+      "symptoms": [
+        "lower energy",
+        "reduced appetite"
+      ],
+      "notes": "Fictional regression scenario with two missed planned resistance sessions."
+    }
+  },
+  "expected": {
+    "status": 200,
+    "mode": "demo",
+    "urgency": "priority",
+    "evidenceIncludes": [
+      "9 valid chair stands",
+      "1 partial repetition",
+      "lower energy; reduced appetite"
+    ],
+    "errorIncludes": null
+  }
+}

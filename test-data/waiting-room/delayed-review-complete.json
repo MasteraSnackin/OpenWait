@@ -1,0 +1,104 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-delayed-review-complete",
+  "category": "waiting-room",
+  "purpose": "Exercise check-in, a patient human-review request, an honest delay, clinician acknowledgement and explicit completion.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "steps": [
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:01:00.000Z",
+      "command": "check_in",
+      "payload": {}
+    },
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:02:00.000Z",
+      "command": "request_human_review",
+      "payload": {
+        "reason": "help-needed"
+      }
+    },
+    {
+      "actorRole": "clinician",
+      "at": "2026-07-18T09:03:00.000Z",
+      "command": "send_delay",
+      "payload": {
+        "delayMinutes": 15
+      }
+    },
+    {
+      "actorRole": "clinician",
+      "at": "2026-07-18T09:04:00.000Z",
+      "command": "start_review",
+      "payload": {}
+    },
+    {
+      "actorRole": "clinician",
+      "at": "2026-07-18T09:05:00.000Z",
+      "command": "complete_waiting_room",
+      "payload": {}
+    }
+  ],
+  "expectedSnapshot": {
+    "caseId": "synthetic-maya-042",
+    "responsibleService": "Maya’s continuity team",
+    "operationalStatus": "complete",
+    "continuityPreference": "usual-team",
+    "contactMode": "video",
+    "checkedInAt": "2026-07-18T09:01:00.000Z",
+    "delayMinutes": 15,
+    "reviewStartedAt": "2026-07-18T09:04:00.000Z",
+    "completedAt": "2026-07-18T09:05:00.000Z",
+    "responseWindowStart": "2026-07-18T09:35:00.000Z",
+    "responseWindowEnd": "2026-07-18T09:55:00.000Z",
+    "selectedSignal": "functional",
+    "evidenceStatus": "requested",
+    "clinicalUrgency": null,
+    "clinicianAssignment": {
+      "assignee": null,
+      "assignedAt": null
+    },
+    "evidenceDecline": {
+      "reason": null,
+      "declinedAt": null
+    },
+    "evidenceObservation": null,
+    "evidenceGate": {
+      "status": "demo-approved",
+      "approvedAt": "2026-07-18T09:00:00.000Z"
+    },
+    "medicationCheck": {
+      "status": "not-recorded",
+      "adherence": null,
+      "concern": null,
+      "recordedAt": null
+    },
+    "contactRequest": {
+      "status": "none",
+      "kind": null,
+      "timePreference": null,
+      "requestedAt": null,
+      "outcome": null,
+      "acknowledgedAt": null
+    },
+    "accessPreferences": {
+      "status": "not-recorded",
+      "supportMode": null,
+      "interpreterRequest": null,
+      "accessibleFormatRequest": null,
+      "verificationChannelPreference": null,
+      "updatedAt": null
+    },
+    "version": 6,
+    "updatedAt": "2026-07-18T09:05:00.000Z",
+    "humanReview": {
+      "status": "resolved",
+      "reason": "help-needed",
+      "requestedAt": "2026-07-18T09:02:00.000Z",
+      "acknowledgedAt": "2026-07-18T09:04:00.000Z",
+      "resolvedAt": "2026-07-18T09:05:00.000Z"
+    }
+  }
+}

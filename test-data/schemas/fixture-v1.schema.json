@@ -1,0 +1,1685 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nextsignal.invalid/test-data/schemas/fixture-v1.schema.json",
+  "title": "OpenWait executable fixture version 1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/waitingRoomFixture"
+    },
+    {
+      "$ref": "#/$defs/clinicalSummaryFixture"
+    },
+    {
+      "$ref": "#/$defs/deviceReadingFixture"
+    }
+  ],
+  "$defs": {
+    "fixtureId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,79}$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "nullableTimestamp": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "emptyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "functionalEvidenceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "functional"
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "source": {
+          "enum": [
+            "camera-estimate",
+            "manual-entry",
+            "synthetic-demo"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "repetitions",
+        "durationSeconds",
+        "source"
+      ]
+    },
+    "weightEvidenceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "home-reading"
+        },
+        "readingType": {
+          "const": "weight"
+        },
+        "value": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 880
+        },
+        "unit": {
+          "enum": [
+            "kg",
+            "lb"
+          ]
+        },
+        "source": {
+          "enum": [
+            "patient-entered",
+            "patient-confirmed-device-display",
+            "synthetic-demo"
+          ]
+        },
+        "patientConfirmed": {
+          "const": true
+        }
+      },
+      "required": [
+        "kind",
+        "readingType",
+        "value",
+        "unit",
+        "source",
+        "patientConfirmed"
+      ]
+    },
+    "bloodPressureEvidenceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "home-reading"
+        },
+        "readingType": {
+          "const": "blood-pressure"
+        },
+        "systolic": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 300
+        },
+        "diastolic": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 200
+        },
+        "unit": {
+          "const": "mmHg"
+        },
+        "source": {
+          "enum": [
+            "patient-entered",
+            "patient-confirmed-device-display",
+            "synthetic-demo"
+          ]
+        },
+        "patientConfirmed": {
+          "const": true
+        }
+      },
+      "required": [
+        "kind",
+        "readingType",
+        "systolic",
+        "diastolic",
+        "unit",
+        "source",
+        "patientConfirmed"
+      ]
+    },
+    "scalarHomeEvidenceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "home-reading"
+        },
+        "readingType": {
+          "enum": [
+            "heart-rate",
+            "glucose",
+            "temperature"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "bpm",
+            "mg/dL",
+            "mmol/L",
+            "celsius",
+            "fahrenheit"
+          ]
+        },
+        "source": {
+          "enum": [
+            "patient-entered",
+            "patient-confirmed-device-display",
+            "synthetic-demo"
+          ]
+        },
+        "patientConfirmed": {
+          "const": true
+        }
+      },
+      "required": [
+        "kind",
+        "readingType",
+        "value",
+        "unit",
+        "source",
+        "patientConfirmed"
+      ]
+    },
+    "selfReportEvidenceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "self-report"
+        },
+        "feeling": {
+          "enum": [
+            "better",
+            "same",
+            "worse",
+            "not-sure"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "kind",
+        "feeling"
+      ]
+    },
+    "evidenceObservation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/functionalEvidenceObservation"
+        },
+        {
+          "$ref": "#/$defs/weightEvidenceObservation"
+        },
+        {
+          "$ref": "#/$defs/bloodPressureEvidenceObservation"
+        },
+        {
+          "$ref": "#/$defs/scalarHomeEvidenceObservation"
+        },
+        {
+          "$ref": "#/$defs/selfReportEvidenceObservation"
+        }
+      ]
+    },
+    "setPreferencesStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "set_preferences"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "continuityPreference": {
+              "enum": [
+                "usual-team",
+                "soonest"
+              ]
+            },
+            "contactMode": {
+              "enum": [
+                "video",
+                "phone"
+              ]
+            }
+          },
+          "required": [
+            "continuityPreference",
+            "contactMode"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "checkInStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "check_in"
+        },
+        "payload": {
+          "$ref": "#/$defs/emptyPayload"
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "humanReviewStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "request_human_review"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "enum": [
+                "symptoms-changed",
+                "check-not-suitable",
+                "help-needed",
+                "information-unclear-or-contradictory",
+                "timeframe-concern",
+                "repeat-problem",
+                "access-or-vulnerability-support",
+                "clinical-complexity-or-unsupported-pathway",
+                "safety-concern"
+              ]
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "evidenceReceivedStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "record_evidence_received"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedSignal": {
+              "enum": [
+                "functional",
+                "home-reading",
+                "self-report"
+              ]
+            },
+            "observation": {
+              "$ref": "#/$defs/evidenceObservation"
+            }
+          },
+          "required": [
+            "selectedSignal"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "evidenceDeclineStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "decline_evidence"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedSignal": {
+              "enum": [
+                "functional",
+                "home-reading",
+                "self-report"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "not-comfortable",
+                "access-or-support-needed",
+                "equipment-unavailable",
+                "time-or-space-unavailable",
+                "prefer-human-review"
+              ]
+            }
+          },
+          "required": [
+            "selectedSignal",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "medicationCheckStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "record_medication_check"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "adherence": {
+              "enum": [
+                "as-planned",
+                "some-missed",
+                "paused-or-stopped",
+                "not-sure"
+              ]
+            },
+            "concern": {
+              "enum": [
+                "none-reported",
+                "new-or-worse-symptoms",
+                "supply-or-access-problem",
+                "not-sure"
+              ]
+            }
+          },
+          "required": [
+            "adherence",
+            "concern"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "contactRequestStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "request_callback_or_reschedule"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "callback",
+                "reschedule"
+              ]
+            },
+            "timePreference": {
+              "enum": [
+                "morning",
+                "afternoon",
+                "no-preference"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "timePreference"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "contactRequestAcknowledgementStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "acknowledge_contact_request"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "manual-follow-up-accepted",
+                "patient-contact-needed",
+                "cannot-accommodate"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "accessPreferencesStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "patient"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "set_access_preferences"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "supportMode": {
+              "enum": [
+                "independent",
+                "staff-assisted",
+                "carer-supported"
+              ]
+            },
+            "interpreterRequest": {
+              "enum": [
+                "none",
+                "requested"
+              ]
+            },
+            "accessibleFormatRequest": {
+              "enum": [
+                "standard",
+                "large-text",
+                "easy-read",
+                "screen-reader-compatible"
+              ]
+            },
+            "verificationChannelPreference": {
+              "enum": [
+                "email",
+                "phone",
+                "sms"
+              ]
+            }
+          },
+          "required": [
+            "supportMode",
+            "interpreterRequest",
+            "accessibleFormatRequest",
+            "verificationChannelPreference"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "sendDelayStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "send_delay"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "delayMinutes": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 120
+            }
+          },
+          "required": [
+            "delayMinutes"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "assignClinicianStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "assign_clinician"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "assignee": {
+              "enum": [
+                "synthetic-continuity-clinician",
+                "synthetic-duty-clinician"
+              ]
+            }
+          },
+          "required": [
+            "assignee"
+          ]
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "startReviewStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "start_review"
+        },
+        "payload": {
+          "$ref": "#/$defs/emptyPayload"
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "completeStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "complete_waiting_room"
+        },
+        "payload": {
+          "$ref": "#/$defs/emptyPayload"
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "resetStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actorRole": {
+          "const": "clinician"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "const": "reset_demo"
+        },
+        "payload": {
+          "$ref": "#/$defs/emptyPayload"
+        }
+      },
+      "required": [
+        "actorRole",
+        "at",
+        "command",
+        "payload"
+      ]
+    },
+    "waitingRoomStep": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/setPreferencesStep"
+        },
+        {
+          "$ref": "#/$defs/checkInStep"
+        },
+        {
+          "$ref": "#/$defs/humanReviewStep"
+        },
+        {
+          "$ref": "#/$defs/evidenceReceivedStep"
+        },
+        {
+          "$ref": "#/$defs/evidenceDeclineStep"
+        },
+        {
+          "$ref": "#/$defs/medicationCheckStep"
+        },
+        {
+          "$ref": "#/$defs/contactRequestStep"
+        },
+        {
+          "$ref": "#/$defs/contactRequestAcknowledgementStep"
+        },
+        {
+          "$ref": "#/$defs/accessPreferencesStep"
+        },
+        {
+          "$ref": "#/$defs/sendDelayStep"
+        },
+        {
+          "$ref": "#/$defs/assignClinicianStep"
+        },
+        {
+          "$ref": "#/$defs/startReviewStep"
+        },
+        {
+          "$ref": "#/$defs/completeStep"
+        },
+        {
+          "$ref": "#/$defs/resetStep"
+        }
+      ]
+    },
+    "humanReviewSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "requested",
+            "acknowledged",
+            "resolved"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "symptoms-changed",
+            "check-not-suitable",
+            "help-needed",
+            "information-unclear-or-contradictory",
+            "timeframe-concern",
+            "repeat-problem",
+            "access-or-vulnerability-support",
+            "clinical-complexity-or-unsupported-pathway",
+            "safety-concern",
+            null
+          ]
+        },
+        "requestedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "acknowledgedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "resolvedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "requestedAt",
+        "acknowledgedAt",
+        "resolvedAt"
+      ]
+    },
+    "clinicianAssignmentSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assignee": {
+          "enum": [
+            "synthetic-continuity-clinician",
+            "synthetic-duty-clinician",
+            null
+          ]
+        },
+        "assignedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "assignee",
+        "assignedAt"
+      ]
+    },
+    "evidenceDeclineSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "not-comfortable",
+            "access-or-support-needed",
+            "equipment-unavailable",
+            "time-or-space-unavailable",
+            "prefer-human-review",
+            null
+          ]
+        },
+        "declinedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "reason",
+        "declinedAt"
+      ]
+    },
+    "evidenceGateSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not-assessed",
+            "demo-approved",
+            "blocked"
+          ]
+        },
+        "approvedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "status",
+        "approvedAt"
+      ]
+    },
+    "medicationCheckSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not-recorded",
+            "recorded"
+          ]
+        },
+        "adherence": {
+          "enum": [
+            "as-planned",
+            "some-missed",
+            "paused-or-stopped",
+            "not-sure",
+            null
+          ]
+        },
+        "concern": {
+          "enum": [
+            "none-reported",
+            "new-or-worse-symptoms",
+            "supply-or-access-problem",
+            "not-sure",
+            null
+          ]
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "status",
+        "adherence",
+        "concern",
+        "recordedAt"
+      ]
+    },
+    "contactRequestSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "requested",
+            "acknowledged"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "callback",
+            "reschedule",
+            null
+          ]
+        },
+        "timePreference": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "no-preference",
+            null
+          ]
+        },
+        "requestedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "outcome": {
+          "enum": [
+            "manual-follow-up-accepted",
+            "patient-contact-needed",
+            "cannot-accommodate",
+            null
+          ]
+        },
+        "acknowledgedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "status",
+        "kind",
+        "timePreference",
+        "requestedAt",
+        "outcome",
+        "acknowledgedAt"
+      ]
+    },
+    "accessPreferencesSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not-recorded",
+            "recorded"
+          ]
+        },
+        "supportMode": {
+          "enum": [
+            "independent",
+            "staff-assisted",
+            "carer-supported",
+            null
+          ]
+        },
+        "interpreterRequest": {
+          "enum": [
+            "none",
+            "requested",
+            null
+          ]
+        },
+        "accessibleFormatRequest": {
+          "enum": [
+            "standard",
+            "large-text",
+            "easy-read",
+            "screen-reader-compatible",
+            null
+          ]
+        },
+        "verificationChannelPreference": {
+          "enum": [
+            "email",
+            "phone",
+            "sms",
+            null
+          ]
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      },
+      "required": [
+        "status",
+        "supportMode",
+        "interpreterRequest",
+        "accessibleFormatRequest",
+        "verificationChannelPreference",
+        "updatedAt"
+      ]
+    },
+    "caseSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "caseId": {
+          "const": "synthetic-maya-042"
+        },
+        "responsibleService": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operationalStatus": {
+          "enum": [
+            "booked",
+            "checked-in",
+            "delayed",
+            "clinician-ready",
+            "complete"
+          ]
+        },
+        "continuityPreference": {
+          "enum": [
+            "usual-team",
+            "soonest"
+          ]
+        },
+        "contactMode": {
+          "enum": [
+            "video",
+            "phone"
+          ]
+        },
+        "checkedInAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "delayMinutes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewStartedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "completedAt": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "responseWindowStart": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "responseWindowEnd": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "selectedSignal": {
+          "enum": [
+            "functional",
+            "home-reading",
+            "self-report",
+            null
+          ]
+        },
+        "evidenceStatus": {
+          "enum": [
+            "not-requested",
+            "requested",
+            "received",
+            "declined",
+            "unsuitable",
+            "failed"
+          ]
+        },
+        "clinicalUrgency": {
+          "enum": [
+            "routine",
+            "priority",
+            "urgent",
+            null
+          ]
+        },
+        "clinicianAssignment": {
+          "$ref": "#/$defs/clinicianAssignmentSnapshot"
+        },
+        "evidenceDecline": {
+          "$ref": "#/$defs/evidenceDeclineSnapshot"
+        },
+        "evidenceObservation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/evidenceObservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceGate": {
+          "$ref": "#/$defs/evidenceGateSnapshot"
+        },
+        "medicationCheck": {
+          "$ref": "#/$defs/medicationCheckSnapshot"
+        },
+        "contactRequest": {
+          "$ref": "#/$defs/contactRequestSnapshot"
+        },
+        "accessPreferences": {
+          "$ref": "#/$defs/accessPreferencesSnapshot"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "humanReview": {
+          "$ref": "#/$defs/humanReviewSnapshot"
+        }
+      },
+      "required": [
+        "caseId",
+        "responsibleService",
+        "operationalStatus",
+        "continuityPreference",
+        "contactMode",
+        "checkedInAt",
+        "delayMinutes",
+        "reviewStartedAt",
+        "completedAt",
+        "responseWindowStart",
+        "responseWindowEnd",
+        "selectedSignal",
+        "evidenceStatus",
+        "clinicalUrgency",
+        "clinicianAssignment",
+        "evidenceDecline",
+        "evidenceObservation",
+        "evidenceGate",
+        "medicationCheck",
+        "contactRequest",
+        "accessPreferences",
+        "version",
+        "updatedAt",
+        "humanReview"
+      ]
+    },
+    "expectedDomainError": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stepIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "code": {
+          "enum": [
+            "FORBIDDEN_COMMAND",
+            "INVALID_TRANSITION",
+            "DEMO_ONLY_COMMAND",
+            "INVALID_CASE_STATE"
+          ]
+        },
+        "messageIncludes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "snapshotBeforeError": {
+          "$ref": "#/$defs/caseSnapshot"
+        }
+      },
+      "required": [
+        "stepIndex",
+        "code",
+        "messageIncludes",
+        "snapshotBeforeError"
+      ]
+    },
+    "waitingRoomFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "const": "../schemas/fixture-v1.schema.json"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/fixtureId"
+        },
+        "category": {
+          "const": "waiting-room"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "baseTime": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/waitingRoomStep"
+          }
+        },
+        "expectedSnapshot": {
+          "$ref": "#/$defs/caseSnapshot"
+        },
+        "initialClinicalUrgency": {
+          "const": "urgent"
+        },
+        "expectedError": {
+          "$ref": "#/$defs/expectedDomainError"
+        }
+      },
+      "required": [
+        "$schema",
+        "schemaVersion",
+        "id",
+        "category",
+        "purpose",
+        "baseTime",
+        "steps"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "expectedSnapshot"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "initialClinicalUrgency"
+                ]
+              },
+              {
+                "required": [
+                  "expectedError"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "initialClinicalUrgency",
+            "expectedError"
+          ],
+          "not": {
+            "required": [
+              "expectedSnapshot"
+            ]
+          }
+        }
+      ]
+    },
+    "chairStandRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "validRepetitions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "baselineRepetitions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "medianStandTimeSeconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60
+        },
+        "paceChangePercent": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 1000
+        },
+        "partialRepetitions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "usedHands": {
+          "type": "boolean"
+        },
+        "captureConfidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "validRepetitions",
+        "durationSeconds"
+      ]
+    },
+    "patientContextRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "treatmentWeek": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 520
+        },
+        "weightChangeKg": {
+          "type": "number",
+          "minimum": -200,
+          "maximum": 200
+        },
+        "symptoms": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "faceContextRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "selfReportedFeeling": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "observedMovements": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "browMovement": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "browMovement"
+          ]
+        }
+      },
+      "required": [
+        "selfReportedFeeling",
+        "observedMovements"
+      ]
+    },
+    "clinicalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chairStand": {
+          "$ref": "#/$defs/chairStandRequest"
+        },
+        "patientContext": {
+          "$ref": "#/$defs/patientContextRequest"
+        }
+      },
+      "required": [
+        "chairStand",
+        "patientContext"
+      ]
+    },
+    "clinicalRequestWithRejectedFaceContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chairStand": {
+          "$ref": "#/$defs/chairStandRequest"
+        },
+        "patientContext": {
+          "$ref": "#/$defs/patientContextRequest"
+        },
+        "faceCheckIn": {
+          "$ref": "#/$defs/faceContextRequest"
+        }
+      },
+      "required": [
+        "chairStand",
+        "patientContext",
+        "faceCheckIn"
+      ]
+    },
+    "clinicalFixtureRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/clinicalRequest"
+        },
+        {
+          "$ref": "#/$defs/clinicalRequestWithRejectedFaceContext"
+        }
+      ]
+    },
+    "deviceFixtureRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string",
+          "pattern": "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$"
+        }
+      },
+      "required": [
+        "image"
+      ]
+    },
+    "clinicalExpected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599
+        },
+        "mode": {
+          "enum": [
+            "demo",
+            null
+          ]
+        },
+        "urgency": {
+          "enum": [
+            "routine",
+            "priority",
+            "urgent",
+            null
+          ]
+        },
+        "evidenceIncludes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "errorIncludes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "mode",
+        "urgency",
+        "evidenceIncludes",
+        "errorIncludes"
+      ]
+    },
+    "clinicalSummaryFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "const": "../schemas/fixture-v1.schema.json"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/fixtureId"
+        },
+        "category": {
+          "const": "clinical-summary"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "request": {
+          "$ref": "#/$defs/clinicalFixtureRequest"
+        },
+        "expected": {
+          "$ref": "#/$defs/clinicalExpected"
+        }
+      },
+      "required": [
+        "$schema",
+        "schemaVersion",
+        "id",
+        "category",
+        "purpose",
+        "request",
+        "expected"
+      ]
+    },
+    "deviceExpected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 599
+        },
+        "mode": {
+          "enum": [
+            "demo",
+            null
+          ]
+        },
+        "measurementType": {
+          "enum": [
+            "bp",
+            "weight",
+            "glucose",
+            "unknown",
+            null
+          ]
+        },
+        "needsConfirmation": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "errorIncludes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "mode",
+        "measurementType",
+        "needsConfirmation",
+        "errorIncludes"
+      ]
+    },
+    "deviceReadingFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "const": "../schemas/fixture-v1.schema.json"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/fixtureId"
+        },
+        "category": {
+          "const": "device-reading"
+        },
+        "purpose": {
+          "$ref": "#/$defs/purpose"
+        },
+        "request": {
+          "$ref": "#/$defs/deviceFixtureRequest"
+        },
+        "expected": {
+          "$ref": "#/$defs/deviceExpected"
+        }
+      },
+      "required": [
+        "$schema",
+        "schemaVersion",
+        "id",
+        "category",
+        "purpose",
+        "request",
+        "expected"
+      ]
+    }
+  }
+}

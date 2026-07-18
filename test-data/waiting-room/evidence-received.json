@@ -1,0 +1,97 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-evidence-received",
+  "category": "waiting-room",
+  "purpose": "Check in and then record completion of the requested functional signal without storing a measurement or assigning urgency.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "steps": [
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:01:00.000Z",
+      "command": "check_in",
+      "payload": {}
+    },
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:02:00.000Z",
+      "command": "record_evidence_received",
+      "payload": {
+        "selectedSignal": "functional",
+        "observation": {
+          "kind": "functional",
+          "repetitions": 9,
+          "durationSeconds": 30,
+          "source": "synthetic-demo",
+          "confidence": 0.91
+        }
+      }
+    }
+  ],
+  "expectedSnapshot": {
+    "caseId": "synthetic-maya-042",
+    "responsibleService": "Maya’s continuity team",
+    "operationalStatus": "checked-in",
+    "continuityPreference": "usual-team",
+    "contactMode": "video",
+    "checkedInAt": "2026-07-18T09:01:00.000Z",
+    "delayMinutes": null,
+    "reviewStartedAt": null,
+    "completedAt": null,
+    "responseWindowStart": "2026-07-18T09:20:00.000Z",
+    "responseWindowEnd": "2026-07-18T09:40:00.000Z",
+    "selectedSignal": "functional",
+    "evidenceStatus": "received",
+    "clinicalUrgency": null,
+    "clinicianAssignment": {
+      "assignee": null,
+      "assignedAt": null
+    },
+    "evidenceDecline": {
+      "reason": null,
+      "declinedAt": null
+    },
+    "evidenceObservation": {
+      "kind": "functional",
+      "repetitions": 9,
+      "durationSeconds": 30,
+      "source": "synthetic-demo",
+      "confidence": 0.91
+    },
+    "evidenceGate": {
+      "status": "demo-approved",
+      "approvedAt": "2026-07-18T09:00:00.000Z"
+    },
+    "medicationCheck": {
+      "status": "not-recorded",
+      "adherence": null,
+      "concern": null,
+      "recordedAt": null
+    },
+    "contactRequest": {
+      "status": "none",
+      "kind": null,
+      "timePreference": null,
+      "requestedAt": null,
+      "outcome": null,
+      "acknowledgedAt": null
+    },
+    "accessPreferences": {
+      "status": "not-recorded",
+      "supportMode": null,
+      "interpreterRequest": null,
+      "accessibleFormatRequest": null,
+      "verificationChannelPreference": null,
+      "updatedAt": null
+    },
+    "version": 3,
+    "updatedAt": "2026-07-18T09:02:00.000Z",
+    "humanReview": {
+      "status": "none",
+      "reason": null,
+      "requestedAt": null,
+      "acknowledgedAt": null,
+      "resolvedAt": null
+    }
+  }
+}

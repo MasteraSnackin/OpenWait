@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "dr-invalid-mime-mismatch",
+  "category": "device-reading",
+  "purpose": "Reject text bytes declared as a PNG so a forged MIME label cannot pass image validation.",
+  "request": {
+    "image": "data:image/png;base64,aGVsbG8gd29ybGQ="
+  },
+  "expected": {
+    "status": 400,
+    "mode": null,
+    "measurementType": null,
+    "needsConfirmation": null,
+    "errorIncludes": "does not match its declared MIME type"
+  }
+}

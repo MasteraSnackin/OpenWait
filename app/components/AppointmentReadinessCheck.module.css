@@ -1,0 +1,265 @@
+.panel {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 680px);
+  padding: clamp(20px, 4vw, 30px);
+  border: 1px solid var(--line, #ddd9cf);
+  border-radius: var(--radius-md, 18px);
+  background: var(--surface-strong, #fff);
+  box-shadow: var(--shadow-lg, 0 28px 80px rgb(29 38 34 / 14%));
+  color: var(--ink, #172523);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.header p {
+  max-width: 58ch;
+  margin-bottom: 0;
+  color: var(--muted, #63706c);
+  line-height: 1.55;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--forest, #245a4d);
+  font-size: 0.69rem;
+  font-weight: 780;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.closeButton {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line, #ddd9cf);
+  border-radius: 50%;
+  background: var(--surface, #fffdf8);
+  color: var(--muted, #63706c);
+}
+
+.closeButton:hover {
+  border-color: var(--line-strong, #c8c4ba);
+  color: var(--ink, #172523);
+}
+
+.privacyNote,
+.issue {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 12px;
+}
+
+.privacyNote {
+  border: 1px solid #b7d3c5;
+  background: var(--mint-soft, #edf6f1);
+  color: var(--forest-dark, #153e35);
+}
+
+.privacyNote p,
+.issue p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.privacyNote strong {
+  display: block;
+}
+
+.deviceGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.deviceCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line, #ddd9cf);
+  border-radius: 13px;
+  background: var(--surface, #fffdf8);
+}
+
+.deviceCard[data-status="passed"] {
+  border-color: #9ec6b3;
+  background: var(--mint-soft, #edf6f1);
+}
+
+.deviceCard[data-status="failed"] {
+  border-color: #e0aaa4;
+  background: var(--danger-soft, #f8e3df);
+}
+
+.deviceIcon {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--mint, #dcebe3);
+  color: var(--forest, #245a4d);
+}
+
+.deviceCard > div:nth-child(2) {
+  min-width: 0;
+}
+
+.deviceCard > div:nth-child(2) > span,
+.deviceCard > div:nth-child(2) > small {
+  display: block;
+}
+
+.deviceCard > div:nth-child(2) > span {
+  font-weight: 760;
+}
+
+.deviceCard > div:nth-child(2) > small {
+  margin-top: 3px;
+  color: var(--muted, #63706c);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.deviceState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted, #63706c);
+  font-size: 0.72rem;
+  font-weight: 740;
+  white-space: nowrap;
+}
+
+.deviceCard[data-status="passed"] .deviceState {
+  color: var(--forest, #245a4d);
+}
+
+.deviceCard[data-status="failed"] .deviceState {
+  color: var(--danger, #a23e36);
+}
+
+.preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #344743;
+  border-radius: 14px;
+  background: #142421;
+}
+
+.preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.preview[data-active="false"] video {
+  opacity: 0;
+}
+
+.previewPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: #dcebe3;
+  text-align: center;
+}
+
+.previewPlaceholder span {
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.82rem;
+}
+
+.issue {
+  border: 1px solid #e0aaa4;
+  background: var(--danger-soft, #f8e3df);
+  color: var(--danger, #a23e36);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.screenReaderOnly {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.spinning {
+  animation: readiness-spin 0.9s linear infinite;
+}
+
+@keyframes readiness-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .deviceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .deviceCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .deviceState {
+    grid-column: 2;
+  }
+
+  .actions > :global(.button) {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning {
+    animation: none;
+  }
+}

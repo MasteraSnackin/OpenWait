@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "cs-routine",
+  "category": "clinical-summary",
+  "purpose": "Provide a stable functional result with no supported symptom label and expect the deterministic routine outcome.",
+  "request": {
+    "chairStand": {
+      "validRepetitions": 14,
+      "baselineRepetitions": 14,
+      "durationSeconds": 30,
+      "medianStandTimeSeconds": 1.5,
+      "paceChangePercent": 0,
+      "partialRepetitions": 0,
+      "usedHands": false,
+      "captureConfidence": 0.95
+    },
+    "patientContext": {
+      "patientId": "synthetic-routine-001",
+      "displayName": "Test Patient A",
+      "treatmentWeek": 7,
+      "weightChangeKg": -5.2,
+      "symptoms": [],
+      "notes": "Fictional regression scenario with no reported change requiring priority review."
+    }
+  },
+  "expected": {
+    "status": 200,
+    "mode": "demo",
+    "urgency": "routine",
+    "evidenceIncludes": [
+      "14 valid chair stands",
+      "-5.2 kg weight change"
+    ],
+    "errorIncludes": null
+  }
+}

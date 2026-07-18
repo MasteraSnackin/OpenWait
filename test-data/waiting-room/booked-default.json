@@ -1,0 +1,69 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-booked-default",
+  "category": "waiting-room",
+  "purpose": "Establish the fixed initial booking, evidence request and service window before any action is taken.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "steps": [],
+  "expectedSnapshot": {
+    "caseId": "synthetic-maya-042",
+    "responsibleService": "Maya’s continuity team",
+    "operationalStatus": "booked",
+    "continuityPreference": "usual-team",
+    "contactMode": "video",
+    "checkedInAt": null,
+    "delayMinutes": null,
+    "reviewStartedAt": null,
+    "completedAt": null,
+    "responseWindowStart": "2026-07-18T09:20:00.000Z",
+    "responseWindowEnd": "2026-07-18T09:40:00.000Z",
+    "selectedSignal": "functional",
+    "evidenceStatus": "requested",
+    "clinicalUrgency": null,
+    "clinicianAssignment": {
+      "assignee": null,
+      "assignedAt": null
+    },
+    "evidenceDecline": {
+      "reason": null,
+      "declinedAt": null
+    },
+    "evidenceObservation": null,
+    "evidenceGate": {
+      "status": "demo-approved",
+      "approvedAt": "2026-07-18T09:00:00.000Z"
+    },
+    "medicationCheck": {
+      "status": "not-recorded",
+      "adherence": null,
+      "concern": null,
+      "recordedAt": null
+    },
+    "contactRequest": {
+      "status": "none",
+      "kind": null,
+      "timePreference": null,
+      "requestedAt": null,
+      "outcome": null,
+      "acknowledgedAt": null
+    },
+    "accessPreferences": {
+      "status": "not-recorded",
+      "supportMode": null,
+      "interpreterRequest": null,
+      "accessibleFormatRequest": null,
+      "verificationChannelPreference": null,
+      "updatedAt": null
+    },
+    "version": 1,
+    "updatedAt": "2026-07-18T09:00:00.000Z",
+    "humanReview": {
+      "status": "none",
+      "reason": null,
+      "requestedAt": null,
+      "acknowledgedAt": null,
+      "resolvedAt": null
+    }
+  }
+}

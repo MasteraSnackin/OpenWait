@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "cs-invalid-unsupported-symptom",
+  "category": "clinical-summary",
+  "purpose": "Confirm that negated free text is rejected instead of being misclassified as an urgent structured label.",
+  "request": {
+    "chairStand": {
+      "validRepetitions": 14,
+      "baselineRepetitions": 14,
+      "durationSeconds": 30,
+      "medianStandTimeSeconds": 1.5,
+      "paceChangePercent": 0,
+      "partialRepetitions": 0,
+      "usedHands": false,
+      "captureConfidence": 0.95
+    },
+    "patientContext": {
+      "patientId": "synthetic-invalid-001",
+      "displayName": "Test Patient D",
+      "treatmentWeek": 7,
+      "symptoms": [
+        "no chest pain"
+      ]
+    }
+  },
+  "expected": {
+    "status": 400,
+    "mode": null,
+    "urgency": null,
+    "evidenceIncludes": [],
+    "errorIncludes": "supported structured label"
+  }
+}

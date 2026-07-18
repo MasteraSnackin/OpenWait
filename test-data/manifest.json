@@ -1,0 +1,108 @@
+{
+  "$schema": "./schemas/manifest-v1.schema.json",
+  "schemaVersion": 1,
+  "description": "Fictional executable scenarios for OpenWait development and regression testing.",
+  "fictional": true,
+  "fixtures": [
+    {
+      "id": "wr-booked-default",
+      "category": "waiting-room",
+      "file": "waiting-room/booked-default.json"
+    },
+    {
+      "id": "wr-check-in-soonest-phone",
+      "category": "waiting-room",
+      "file": "waiting-room/check-in-soonest-phone.json"
+    },
+    {
+      "id": "wr-human-review-requested",
+      "category": "waiting-room",
+      "file": "waiting-room/human-review-requested.json"
+    },
+    {
+      "id": "wr-delayed-review-complete",
+      "category": "waiting-room",
+      "file": "waiting-room/delayed-review-complete.json"
+    },
+    {
+      "id": "wr-evidence-received",
+      "category": "waiting-room",
+      "file": "waiting-room/evidence-received.json"
+    },
+    {
+      "id": "wr-clinician-assigned",
+      "category": "waiting-room",
+      "file": "waiting-room/clinician-assigned.json"
+    },
+    {
+      "id": "wr-evidence-declined",
+      "category": "waiting-room",
+      "file": "waiting-room/evidence-declined.json"
+    },
+    {
+      "id": "wr-medication-check-recorded",
+      "category": "waiting-room",
+      "file": "waiting-room/medication-check-recorded.json"
+    },
+    {
+      "id": "wr-callback-requested",
+      "category": "waiting-room",
+      "file": "waiting-room/callback-requested.json"
+    },
+    {
+      "id": "wr-reschedule-requested",
+      "category": "waiting-room",
+      "file": "waiting-room/reschedule-requested.json"
+    },
+    {
+      "id": "wr-contact-request-acknowledged",
+      "category": "waiting-room",
+      "file": "waiting-room/contact-request-acknowledged.json"
+    },
+    {
+      "id": "wr-access-preferences-recorded",
+      "category": "waiting-room",
+      "file": "waiting-room/access-preferences-recorded.json"
+    },
+    {
+      "id": "wr-urgent-evidence-blocked",
+      "category": "waiting-room",
+      "file": "waiting-room/urgent-evidence-blocked.json"
+    },
+    {
+      "id": "cs-routine",
+      "category": "clinical-summary",
+      "file": "clinical-summary/routine.json"
+    },
+    {
+      "id": "cs-priority-functional-decline",
+      "category": "clinical-summary",
+      "file": "clinical-summary/priority-functional-decline.json"
+    },
+    {
+      "id": "cs-urgent-red-flag",
+      "category": "clinical-summary",
+      "file": "clinical-summary/urgent-red-flag.json"
+    },
+    {
+      "id": "cs-invalid-unsupported-symptom",
+      "category": "clinical-summary",
+      "file": "clinical-summary/invalid-unsupported-symptom.json"
+    },
+    {
+      "id": "cs-invalid-face-context",
+      "category": "clinical-summary",
+      "file": "clinical-summary/invalid-face-context.json"
+    },
+    {
+      "id": "dr-valid-demo-image",
+      "category": "device-reading",
+      "file": "device-reading/valid-demo-image.json"
+    },
+    {
+      "id": "dr-invalid-mime-mismatch",
+      "category": "device-reading",
+      "file": "device-reading/invalid-mime-mismatch.json"
+    }
+  ]
+}

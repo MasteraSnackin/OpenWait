@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "dr-valid-demo-image",
+  "category": "device-reading",
+  "purpose": "Use a generated one-pixel PNG to exercise the no-key path and require manual confirmation without returning invented values.",
+  "request": {
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+  },
+  "expected": {
+    "status": 200,
+    "mode": "demo",
+    "measurementType": "unknown",
+    "needsConfirmation": true,
+    "errorIncludes": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-access-preferences-recorded",
+  "category": "waiting-room",
+  "purpose": "Persist assisted support, an interpreter request, a screen-reader-compatible format and phone verification preference.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "steps": [
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:01:00.000Z",
+      "command": "set_access_preferences",
+      "payload": {
+        "supportMode": "staff-assisted",
+        "interpreterRequest": "requested",
+        "accessibleFormatRequest": "screen-reader-compatible",
+        "verificationChannelPreference": "phone"
+      }
+    }
+  ],
+  "expectedSnapshot": {
+    "caseId": "synthetic-maya-042",
+    "responsibleService": "Maya’s continuity team",
+    "operationalStatus": "booked",
+    "continuityPreference": "usual-team",
+    "contactMode": "video",
+    "checkedInAt": null,
+    "delayMinutes": null,
+    "reviewStartedAt": null,
+    "completedAt": null,
+    "responseWindowStart": "2026-07-18T09:20:00.000Z",
+    "responseWindowEnd": "2026-07-18T09:40:00.000Z",
+    "selectedSignal": "functional",
+    "evidenceStatus": "requested",
+    "clinicalUrgency": null,
+    "clinicianAssignment": {
+      "assignee": null,
+      "assignedAt": null
+    },
+    "evidenceDecline": {
+      "reason": null,
+      "declinedAt": null
+    },
+    "evidenceObservation": null,
+    "evidenceGate": {
+      "status": "demo-approved",
+      "approvedAt": "2026-07-18T09:00:00.000Z"
+    },
+    "medicationCheck": {
+      "status": "not-recorded",
+      "adherence": null,
+      "concern": null,
+      "recordedAt": null
+    },
+    "contactRequest": {
+      "status": "none",
+      "kind": null,
+      "timePreference": null,
+      "requestedAt": null,
+      "outcome": null,
+      "acknowledgedAt": null
+    },
+    "accessPreferences": {
+      "status": "recorded",
+      "supportMode": "staff-assisted",
+      "interpreterRequest": "requested",
+      "accessibleFormatRequest": "screen-reader-compatible",
+      "verificationChannelPreference": "phone",
+      "updatedAt": "2026-07-18T09:01:00.000Z"
+    },
+    "version": 2,
+    "updatedAt": "2026-07-18T09:01:00.000Z",
+    "humanReview": {
+      "status": "none",
+      "reason": null,
+      "requestedAt": null,
+      "acknowledgedAt": null,
+      "resolvedAt": null
+    }
+  }
+}

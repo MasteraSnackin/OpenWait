@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "cs-invalid-face-context",
+  "category": "clinical-summary",
+  "purpose": "Confirm that face-observation context cannot enter the clinical-summary contract or affect urgency.",
+  "request": {
+    "chairStand": {
+      "validRepetitions": 10,
+      "baselineRepetitions": 14,
+      "durationSeconds": 30
+    },
+    "patientContext": {
+      "patientId": "synthetic-invalid-002",
+      "displayName": "Test Patient E",
+      "symptoms": [
+        "lower energy"
+      ]
+    },
+    "faceCheckIn": {
+      "selfReportedFeeling": "low",
+      "observedMovements": {
+        "browMovement": true
+      }
+    }
+  },
+  "expected": {
+    "status": 400,
+    "mode": null,
+    "urgency": null,
+    "evidenceIncludes": [],
+    "errorIncludes": "unsupported field"
+  }
+}

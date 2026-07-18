@@ -1,0 +1,78 @@
+{
+  "$schema": "../schemas/fixture-v1.schema.json",
+  "schemaVersion": 1,
+  "id": "wr-human-review-requested",
+  "category": "waiting-room",
+  "purpose": "Show that a patient can flag unclear or contradictory information before check-in without creating clinical urgency.",
+  "baseTime": "2026-07-18T09:00:00.000Z",
+  "steps": [
+    {
+      "actorRole": "patient",
+      "at": "2026-07-18T09:03:00.000Z",
+      "command": "request_human_review",
+      "payload": {
+        "reason": "information-unclear-or-contradictory"
+      }
+    }
+  ],
+  "expectedSnapshot": {
+    "caseId": "synthetic-maya-042",
+    "responsibleService": "Maya’s continuity team",
+    "operationalStatus": "booked",
+    "continuityPreference": "usual-team",
+    "contactMode": "video",
+    "checkedInAt": null,
+    "delayMinutes": null,
+    "reviewStartedAt": null,
+    "completedAt": null,
+    "responseWindowStart": "2026-07-18T09:20:00.000Z",
+    "responseWindowEnd": "2026-07-18T09:40:00.000Z",
+    "selectedSignal": "functional",
+    "evidenceStatus": "requested",
+    "clinicalUrgency": null,
+    "clinicianAssignment": {
+      "assignee": null,
+      "assignedAt": null
+    },
+    "evidenceDecline": {
+      "reason": null,
+      "declinedAt": null
+    },
+    "evidenceObservation": null,
+    "evidenceGate": {
+      "status": "demo-approved",
+      "approvedAt": "2026-07-18T09:00:00.000Z"
+    },
+    "medicationCheck": {
+      "status": "not-recorded",
+      "adherence": null,
+      "concern": null,
+      "recordedAt": null
+    },
+    "contactRequest": {
+      "status": "none",
+      "kind": null,
+      "timePreference": null,
+      "requestedAt": null,
+      "outcome": null,
+      "acknowledgedAt": null
+    },
+    "accessPreferences": {
+      "status": "not-recorded",
+      "supportMode": null,
+      "interpreterRequest": null,
+      "accessibleFormatRequest": null,
+      "verificationChannelPreference": null,
+      "updatedAt": null
+    },
+    "version": 2,
+    "updatedAt": "2026-07-18T09:03:00.000Z",
+    "humanReview": {
+      "status": "requested",
+      "reason": "information-unclear-or-contradictory",
+      "requestedAt": "2026-07-18T09:03:00.000Z",
+      "acknowledgedAt": null,
+      "resolvedAt": null
+    }
+  }
+}
